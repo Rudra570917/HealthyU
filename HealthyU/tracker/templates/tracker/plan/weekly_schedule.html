@@ -1,0 +1,304 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'tracker/css/pages/plan/weekly_schedule.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="container my-5 py-4">
+    
+    <!-- Header Section -->
+    <div class="schedule-header text-center mb-5">
+        <h1 class="display-4 fw-bold mb-3">Your Weekly Fitness Schedule</h1>
+        <p class="lead text-muted">Personalized plan based on your fitness profile</p>
+    </div>
+
+    <!-- Overview Cards -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4 col-sm-6">
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                </div>
+                <div class="info-label">Workout Days</div>
+                <div class="info-value">{{ workout_days_count }} days/week</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                    </svg>
+                </div>
+                <div class="info-label">Daily Water</div>
+                <div class="info-value">{{ water_intake }}L</div>
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-6">
+            <div class="info-card">
+                <div class="info-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M12 6v6l4 2"/>
+                    </svg>
+                </div>
+                <div class="info-label">Goal</div>
+                <div class="info-value">{{ fitness_profile.get_fitness_goal_display }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Injury Warnings -->
+    {% if injury_warnings %}
+    <div class="alert alert-warning mb-4">
+        <h5 class="alert-heading"><i class="bi bi-exclamation-triangle"></i> Important: Injury Considerations</h5>
+        <ul class="mb-0">
+            {% for warning in injury_warnings %}
+            <li>{{ warning }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% endif %}
+
+    <!-- Week Overview -->
+    <div class="week-overview mb-5">
+        <h5 class="text-center mb-3">Your Weekly Overview</h5>
+        <div class="week-days-grid">
+            {% for day in weekly_schedule %}
+            <div class="week-day-item {% if day.is_workout_day %}workout{% else %}rest{% endif %}">
+                <div class="week-day-name">{{ day.day_name|slice:":3" }}</div>
+                <div class="week-day-status">
+                    {% if day.is_workout_day %}
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                    </svg>
+                    {% else %}
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Rest Days Info -->
+    {% if rest_days_count > 0 %}
+    <div class="alert alert-info mb-4">
+        <h5 class="alert-heading">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle;">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+            </svg>
+            Rest & Recovery Days
+        </h5>
+        <p><strong>{{ rest_days_count }} rest day(s) per week:</strong> 
+        {% for day in weekly_schedule %}
+            {% if not day.is_workout_day %}
+                {{ day.day_name }}{% if not forloop.last %}, {% endif %}
+            {% endif %}
+        {% endfor %}
+        </p>
+        <p class="mb-0">Use rest days for recovery, light stretching, or walking. Stay hydrated with {{ water_intake }}L of water daily and focus on sleep and nutrition.</p>
+    </div>
+    {% endif %}
+
+    <!-- Weekly Schedule (Workout Days Only) -->
+    <div class="weekly-schedule-container">
+        {% for day in weekly_schedule %}
+        {% if day.is_workout_day %}
+        <div class="day-card workout-day">
+            <div class="day-header">
+                <div class="day-info">
+                    <h3 class="day-name">{{ day.day_name }}</h3>
+                    <span class="day-badge badge-workout">
+                        {{ day.focus }}
+                    </span>
+                </div>
+            </div>
+
+            <div class="day-body">
+                {% if day.exercises %}
+                <div class="exercises-section">
+                    <h5 class="section-title">Exercises</h5>
+                    <div class="exercise-list">
+                        {% for exercise in day.exercises %}
+                        <div class="exercise-item">
+                            <div class="exercise-info">
+                                <span class="exercise-name">{{ exercise.name }}</span>
+                                <span class="exercise-category">{{ exercise.category }}</span>
+                                {% if exercise.description %}
+                                <button class="btn-view-description" onclick="toggleDescription(this)">
+                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <line x1="12" y1="16" x2="12" y2="12"/>
+                                        <line x1="12" y1="8" x2="12.01" y2="8"/>
+                                    </svg>
+                                    View Description
+                                </button>
+                                <div class="exercise-description" style="display: none;">
+                                    {{ exercise.description }}
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="exercise-value">
+                                {% if exercise.unit == "min" %}
+                                <span class="badge bg-info">{{ exercise.value }} min</span>
+                                {% else %}
+                                <span class="badge bg-primary">{{ exercise.value }} reps</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+                {% endif %}
+
+                {% if day.tips %}
+                <div class="tips-section">
+                    <h5 class="section-title">Daily Tips</h5>
+                    <ul class="tips-list">
+                        {% for tip in day.tips %}
+                        <li>{{ tip }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+    </div>
+
+    <!-- Nutrition Guidelines -->
+    <div class="nutrition-section mt-5">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title mb-4">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                        <line x1="6" y1="1" x2="6" y2="4"/>
+                        <line x1="10" y1="1" x2="10" y2="4"/>
+                        <line x1="14" y1="1" x2="14" y2="4"/>
+                    </svg>
+                    Nutrition Guidelines for {{ fitness_profile.get_fitness_goal_display }}
+                </h4>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h5 class="mb-3">Daily Recommendations</h5>
+                        <ul class="nutrition-list">
+                            {% for tip in nutrition_tips %}
+                            <li>{{ tip }}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="col-md-6">
+                        <h5 class="mb-3">Hydration</h5>
+                        <div class="hydration-info">
+                            <p><strong>Daily Water Intake:</strong> {{ water_intake }}L</p>
+                            <p class="text-muted">Based on your weight ({{ fitness_profile.weight }}kg)</p>
+                            <p class="mt-3"><small>Tip: Drink more water on workout days and in hot weather</small></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Additional Info -->
+    <div class="additional-info mt-4">
+        <div class="row g-3">
+            <div class="col-md-4">
+                <div class="info-box">
+                    <h5>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="8.5" cy="7" r="4"/>
+                            <polyline points="17 11 19 13 23 9"/>
+                        </svg>
+                        Your Stats
+                    </h5>
+                    <p><strong>Height:</strong> {{ fitness_profile.height }} cm</p>
+                    <p><strong>Weight:</strong> {{ fitness_profile.weight }} kg</p>
+                    <p><strong>BMI:</strong> {{ fitness_profile.bmi }} ({{ fitness_profile.get_bmi_category }})</p>
+                    <p><strong>Experience:</strong> {{ fitness_profile.get_experience_display }}</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-box">
+                    <h5>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        Best Practices
+                    </h5>
+                    <p>• Consistency is key - stick to your schedule</p>
+                    <p>• Listen to your body</p>
+                    <p>• Get 7-9 hours of sleep</p>
+                    <p>• Track your progress</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="info-box">
+                    <h5>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display: inline-block; vertical-align: middle; margin-right: 0.5rem;">
+                            <path d="M23 6l-9.5 9.5-5-5L1 18"/>
+                            <polyline points="17 6 23 6 23 12"/>
+                        </svg>
+                        Recovery Tips
+                    </h5>
+                    <p>• Stretch after every workout</p>
+                    <p>• Use rest days wisely</p>
+                    <p>• Consider foam rolling</p>
+                    <p>• Stay active on rest days</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="action-buttons mt-5 text-center">
+        <a href="{% url 'today_session' %}" class="btn btn-primary btn-lg px-5 me-3">Start Today's Workout</a>
+        <a href="{% url 'profile' %}" class="btn btn-outline-secondary btn-lg px-5">Back to Profile</a>
+    </div>
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Toggle exercise description
+    function toggleDescription(button) {
+        const exerciseItem = button.closest('.exercise-item');
+        const description = exerciseItem.querySelector('.exercise-description');
+        
+        if (description.style.display === 'none') {
+            description.style.display = 'block';
+            button.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="18 15 12 9 6 15"/>
+                </svg>
+                Hide Description
+            `;
+        } else {
+            description.style.display = 'none';
+            button.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="16" x2="12" y2="12"/>
+                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+                View Description
+            `;
+        }
+    }
+</script>
+{% endblock %}

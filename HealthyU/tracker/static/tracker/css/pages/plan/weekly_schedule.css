@@ -1,0 +1,461 @@
+/* Weekly Schedule Styles */
+
+.schedule-header {
+    padding: 2rem 0;
+}
+
+.schedule-header h1 {
+    color: #1a1a1a;
+    letter-spacing: -0.02em;
+}
+
+.schedule-header .lead {
+    font-size: 1.1rem;
+}
+
+/* Info Cards */
+.info-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.info-card:hover {
+    transform: translateY(-5px);
+}
+
+.info-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.info-label {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    margin-bottom: 0.25rem;
+}
+
+.info-value {
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Week Overview Grid */
+.week-overview {
+    background: white;
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.week-overview h5 {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.week-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.75rem;
+}
+
+.week-day-item {
+    text-align: center;
+    padding: 1rem 0.5rem;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.week-day-item.workout {
+    background: #dbeafe;
+    border: 2px solid #2563eb;
+}
+
+.week-day-item.rest {
+    background: #f3f4f6;
+    border: 2px solid #d1d5db;
+}
+
+.week-day-name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.week-day-status {
+    font-size: 1.5rem;
+}
+
+.status-icon {
+    display: inline-block;
+}
+
+@media (max-width: 768px) {
+    .week-days-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .week-days-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .week-day-item {
+        padding: 0.75rem 0.25rem;
+    }
+    
+    .week-day-name {
+        font-size: 0.75rem;
+    }
+}
+
+/* Weekly Schedule Container */
+.weekly-schedule-container {
+    display: grid;
+    gap: 1.5rem;
+}
+
+/* Day Card */
+.day-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    border-left: 5px solid #2563eb;
+}
+
+.day-card:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Day Header */
+.day-header {
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.day-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.day-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin: 0;
+}
+
+.day-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+/* Day Body */
+.day-body {
+    padding: 1.5rem;
+}
+
+/* Exercises Section */
+.exercises-section {
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.exercise-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.exercise-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem;
+    background: #f9fafb;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    transition: all 0.2s ease;
+}
+
+.exercise-item:hover {
+    background: #f3f4f6;
+    border-color: #d1d5db;
+}
+
+.exercise-info {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.exercise-name {
+    font-weight: 600;
+    color: #1f2937;
+    font-size: 1rem;
+}
+
+.exercise-category {
+    font-size: 0.8rem;
+    color: #6b7280;
+}
+
+.btn-view-description {
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-size: 0.85rem;
+    cursor: pointer;
+    padding: 0.25rem 0;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    transition: color 0.2s ease;
+}
+
+.btn-view-description:hover {
+    color: #1e40af;
+    text-decoration: underline;
+}
+
+.btn-view-description svg {
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.exercise-description {
+    margin-top: 0.75rem;
+    padding: 0.75rem;
+    background: white;
+    border-left: 3px solid #2563eb;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #374151;
+    line-height: 1.6;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.exercise-value {
+    margin-left: 1rem;
+}
+
+.exercise-value .badge {
+    font-size: 0.9rem;
+    padding: 0.5rem 0.75rem;
+    white-space: nowrap;
+}
+
+/* Tips Section */
+.tips-section {
+    margin-top: 1.5rem;
+}
+
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    padding: 0.75rem;
+    background: #fef3c7;
+    border-left: 3px solid #f59e0b;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    color: #78350f;
+}
+
+.tips-list li:before {
+    content: "• ";
+    margin-right: 0.5rem;
+    font-weight: bold;
+    color: #f59e0b;
+}
+
+/* Nutrition Section */
+.nutrition-section .card {
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border-radius: 12px;
+}
+
+.nutrition-section .card-title {
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+.nutrition-list {
+    list-style: none;
+    padding: 0;
+}
+
+.nutrition-list li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #e5e7eb;
+    color: #374151;
+}
+
+.nutrition-list li:last-child {
+    border-bottom: none;
+}
+
+.nutrition-list li:before {
+    content: "✓ ";
+    color: #10b981;
+    font-weight: bold;
+    margin-right: 0.5rem;
+}
+
+.hydration-info {
+    background: #dbeafe;
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #2563eb;
+}
+
+.hydration-info p {
+    margin-bottom: 0.5rem;
+}
+
+/* Additional Info */
+.additional-info .info-box {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    height: 100%;
+}
+
+.additional-info .info-box h5 {
+    color: #1a1a1a;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.additional-info .info-box p {
+    margin-bottom: 0.5rem;
+    color: #4b5563;
+    font-size: 0.95rem;
+}
+
+/* Action Buttons */
+.action-buttons {
+    padding: 2rem 0;
+}
+
+.action-buttons .btn {
+    border-radius: 50px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.action-buttons .btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+}
+
+.action-buttons .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+.action-buttons .btn-outline-secondary:hover {
+    transform: translateY(-2px);
+}
+
+/* Alert Styling */
+.alert-warning {
+    border-left: 4px solid #f59e0b;
+    background: #fffbeb;
+    border-radius: 8px;
+}
+
+.alert-warning .alert-heading {
+    color: #92400e;
+}
+
+.alert-warning ul {
+    color: #78350f;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .day-info {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .day-name {
+        font-size: 1.25rem;
+    }
+
+    .exercise-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.75rem;
+    }
+
+    .info-card {
+        margin-bottom: 1rem;
+    }
+
+    .action-buttons .btn {
+        display: block;
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+
+    .action-buttons .btn:last-child {
+        margin-bottom: 0;
+    }
+}
+
+@media (max-width: 576px) {
+    .schedule-header h1 {
+        font-size: 2rem;
+    }
+
+    .info-icon {
+        font-size: 2rem;
+    }
+
+    .info-value {
+        font-size: 1.25rem;
+    }
+}

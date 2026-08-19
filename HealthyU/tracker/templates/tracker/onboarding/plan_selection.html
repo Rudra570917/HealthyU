@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Plan - HealthyU</title>
+    <link rel="stylesheet" href="{% static 'tracker/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'tracker/css/pages/onboarding/plan_selection.css' %}">
+</head>
+<body>
+    <div class="selection-container">
+        <div class="selection-header">
+            <h1>Choose Your Fitness Plan</h1>
+            <p>Select the plan type that best fits your needs</p>
+        </div>
+
+        <div class="plan-options">
+            <!-- Manual Plan (Create Your Own) -->
+            <div class="plan-card">
+                <div class="plan-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                </div>
+                <h2>Create Yourself</h2>
+                <p class="plan-subtitle">Full Control & Tracking</p>
+                <ul class="plan-features">
+                    <li>Choose your own exercises</li>
+                    <li>Create, view, and delete plans</li>
+                    <li>Full progress tracking</li>
+                    <li>Daily session reports</li>
+                    <li>View detailed statistics</li>
+                </ul>
+                <a href="{% url 'create_plan' %}" class="btn-select">Create Plan</a>
+            </div>
+
+            <!-- Customized Plan -->
+            <div class="plan-card featured">
+                <div class="badge">Recommended</div>
+                <div class="plan-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                    </svg>
+                </div>
+                <h2>Customized Plan</h2>
+                <p class="plan-subtitle">Personalized for You</p>
+                <ul class="plan-features">
+                    <li>Tailored to your fitness level</li>
+                    <li>Considers injuries & limitations</li>
+                    <li>Goal-oriented exercises</li>
+                    <li>Weekly day-by-day schedule</li>
+                    <li>Water intake recommendations</li>
+                    <li>Nutrition guidelines</li>
+                </ul>
+                <a href="{% url 'fitness_onboarding' %}" class="btn-select">Customize Now</a>
+            </div>
+        </div>
+
+        <div class="comparison-note">
+            <p>Not sure which to choose? Create Yourself for full control and tracking, or get a Customized Plan for personalized recommendations!</p>
+        </div>
+    </div>
+</body>
+</html>

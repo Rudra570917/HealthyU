@@ -1,0 +1,144 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'tracker/css/components/detail_page.css' %}">
+    <link rel="stylesheet" href="{% static 'tracker/css/pages/challenges/challenges.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="container ch-wrap">
+
+    <!-- Header -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="mb-1">Daily Challenges</h2>
+            <p class="text-muted mb-0">{{ today_date }}</p>
+        </div>
+        <a href="{% url 'home' %}" class="back-button">
+            <span class="back-icon">←</span> Back to Home
+        </a>
+    </div>
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-4">
+            <div class="ch-stat-card">
+                <div class="ch-stat-value">{{ completed_today }}</div>
+                <div class="ch-stat-label">Completed Today</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="ch-stat-card">
+                <div class="ch-stat-value">{{ total_completed }}</div>
+                <div class="ch-stat-label">Total Completed</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-4">
+            <div class="ch-stat-card">
+                <div class="ch-stat-value">{{ points_earned }}</div>
+                <div class="ch-stat-label">Points from Challenges</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Today's status banner -->
+    {% if today_log %}
+        <div class="alert alert-success mb-4">
+            ✅ <strong>You completed today's challenge!</strong>
+            <em>{{ today_log.challenge.title }}</em> — +{{ today_log.challenge.reward_points }} points earned.
+            Come back tomorrow for a new challenge.
+        </div>
+    {% else %}
+        <div class="alert alert-info mb-4">
+            🔥 <strong>Pick any challenge below</strong> — you can complete one per day!
+        </div>
+    {% endif %}
+
+    <!-- No challenges in DB -->
+    {% if not challenges_with_state %}
+        <div class="alert alert-warning">
+            ⚠️ No challenges found. Please add some challenges in the admin panel.
+        </div>
+    {% endif %}
+
+    <!-- Challenge Cards Grid -->
+    <div class="row g-4 mb-5">
+        {% for item in challenges_with_state %}
+        {% with ch=item.obj state=item.state %}
+        <div class="col-12 col-md-6 col-lg-4">
+            <div class="ch-card
+                {% if state == 'completed_today' %}ch-card-done
+                {% elif state == 'locked_today' %}ch-card-locked
+                {% else %}ch-card-available{% endif %}">
+
+                <div class="ch-title">
+                    Day {{ ch.day_number }}: {{ ch.title }}
+                </div>
+
+                <div class="ch-desc">
+                    {{ ch.description|default:"Complete this daily challenge." }}
+                </div>
+
+                <div class="mb-3 d-flex flex-wrap gap-2">
+                    <span class="badge-pill badge-blue">⭐ +{{ ch.reward_points }} pts</span>
+
+                    {% if state == "completed_today" %}
+                        <span class="badge-pill badge-green">✅ Completed Today</span>
+                    {% elif state == "locked_today" %}
+                        <span class="badge-pill badge-gray">🔒 Come Back Tomorrow</span>
+                    {% else %}
+                        <span class="badge-pill badge-blue">🔥 Available</span>
+                    {% endif %}
+                </div>
+
+                {% if state == "available" %}
+                    <a href="{% url 'challenge_session' ch.id %}" class="btn btn-primary w-100">
+                        Accept Challenge →
+                    </a>
+                {% elif state == "completed_today" %}
+                    <button class="btn btn-success w-100" disabled>
+                        ✅ Done for Today!
+                    </button>
+                {% else %}
+                    <button class="btn btn-secondary w-100" disabled>
+                        🔒 Locked Until Tomorrow
+                    </button>
+                {% endif %}
+
+            </div>
+        </div>
+        {% endwith %}
+        {% endfor %}
+    </div>
+
+    <!-- Challenge History -->
+    {% if history_logs %}
+    <div class="mt-4">
+        <h4 class="mb-3">📋 Recent Challenge History</h4>
+        <div class="list-group">
+            {% for log in history_logs %}
+            <div class="list-group-item d-flex justify-content-between align-items-center">
+                <div>
+                    <div class="fw-semibold">{{ log.challenge.title }}</div>
+                    <small class="text-muted">{{ log.date|date:"d M Y" }}</small>
+                </div>
+                <span class="badge bg-success">+{{ log.points_earned }} pts</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="text-muted mt-4">
+        📭 No challenge history yet. Complete your first challenge above!
+    </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'tracker/js/pages/challenges/challenges.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,429 @@
+/* ========================================
+   SESSION REPORT - AWESOME RESPONSIVE CSS
+   ======================================== */
+
+@keyframes bg-shift {
+    0% { background: linear-gradient(135deg, #fff 0%, rgba(59,130,246,0.05) 50%, #fff 100%); }
+    50% { background: linear-gradient(135deg, #fff 0%, rgba(139,92,246,0.05) 50%, #fff 100%); }
+    100% { background: linear-gradient(135deg, #fff 0%, rgba(59,130,246,0.05) 50%, #fff 100%); }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleIn {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.session-report-wrap {
+    background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+    position: relative;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 10px 40px rgba(59,130,246,0.15);
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 1px solid rgba(59,130,246,0.1);
+    animation: scaleIn 0.5s ease-out;
+}
+
+.session-report-wrap h2 {
+    color: #1e40af !important;
+    font-size: clamp(2rem, 5vw, 2.5rem);
+    font-weight: 800;
+    margin-bottom: 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+}
+
+.session-report-wrap h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100px;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+    border-radius: 2px;
+}
+
+/* Stats Cards */
+.session-report-wrap .row {
+    animation: slideUp 0.6s ease-out;
+}
+
+.session-report-wrap .stat-card {
+    background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%) !important;
+    border: 2px solid rgba(59,130,246,0.2) !important;
+    border-radius: 20px !important;
+    box-shadow: 0 8px 25px rgba(59,130,246,0.12) !important;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.session-report-wrap .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(90deg, #3b82f6 0%, #8b5cf6 100%);
+}
+
+.session-report-wrap .stat-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 15px 40px rgba(59,130,246,0.25) !important;
+    border-color: rgba(59,130,246,0.4) !important;
+}
+
+.session-report-wrap .stat-card .card-body {
+    padding: 2rem 1.5rem;
+    text-align: center;
+}
+
+.session-report-wrap .stat-card h5 {
+    color: #64748b !important;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+}
+
+.session-report-wrap .stat-card h2 {
+    background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.2;
+}
+
+/* Category Sections */
+.session-report-wrap .category-section {
+    background: linear-gradient(135deg, rgba(59,130,246,0.05) 0%, rgba(139,92,246,0.05) 100%);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2.5rem;
+    border: 1px solid rgba(59,130,246,0.15);
+    animation: slideUp 0.7s ease-out;
+}
+
+.session-report-wrap .category-section h3 {
+    color: #1e40af !important;
+    font-size: clamp(1.3rem, 3vw, 1.6rem);
+    font-weight: 700;
+    padding-bottom: 1rem;
+    border-bottom: 3px solid #3b82f6 !important;
+    margin-bottom: 1.5rem;
+    position: relative;
+}
+
+.session-report-wrap .category-section h3::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 80px;
+    height: 3px;
+    background: #8b5cf6;
+}
+
+/* Exercise Items */
+.session-report-wrap .list-group {
+    display: grid;
+    gap: 1rem;
+}
+
+.session-report-wrap .exercise-item {
+    background: linear-gradient(135deg, #ffffff 0%, #fafbff 100%) !important;
+    border: 2px solid rgba(59,130,246,0.15) !important;
+    border-radius: 16px !important;
+    padding: 1.5rem !important;
+    box-shadow: 0 4px 15px rgba(59,130,246,0.08) !important;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+}
+
+.session-report-wrap .exercise-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, #3b82f6 0%, #8b5cf6 100%);
+    transform: scaleY(0);
+    transition: transform 0.3s ease;
+}
+
+.session-report-wrap .exercise-item:hover::before {
+    transform: scaleY(1);
+}
+
+.session-report-wrap .exercise-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 30px rgba(59,130,246,0.2) !important;
+    border-color: rgba(59,130,246,0.4) !important;
+    background: linear-gradient(135deg, #ffffff 0%, #f0f7ff 100%) !important;
+}
+
+.session-report-wrap .exercise-item h6 {
+    color: #1e293b !important;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.session-report-wrap .exercise-item small {
+    color: #64748b !important;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.session-report-wrap .exercise-item .badge {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    color: #fff !important;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    box-shadow: 0 4px 12px rgba(59,130,246,0.25);
+}
+
+/* Meditation Info */
+.session-report-wrap .meditation-info {
+    background: linear-gradient(135deg, rgba(16,185,129,0.08) 0%, rgba(5,150,105,0.08) 100%) !important;
+    border-left: 5px solid #10b981 !important;
+    border-radius: 12px !important;
+    padding: 1.5rem !important;
+    margin-bottom: 1.5rem !important;
+    box-shadow: 0 4px 15px rgba(16,185,129,0.1);
+}
+
+.session-report-wrap .meditation-info p {
+    color: #1e293b !important;
+    margin-bottom: 0.75rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.session-report-wrap .meditation-info p:last-child {
+    margin-bottom: 0;
+}
+
+.session-report-wrap .meditation-info strong {
+    color: #059669 !important;
+    font-weight: 700;
+}
+
+.session-report-wrap .meditation-info span {
+    color: #1e293b !important;
+    font-weight: 600;
+}
+
+/* Alerts */
+.session-report-wrap .alert {
+    border-radius: 12px;
+    border: none;
+    padding: 1.25rem;
+    font-weight: 500;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.session-report-wrap .alert-warning {
+    background: linear-gradient(135deg, rgba(251,191,36,0.15) 0%, rgba(245,158,11,0.15) 100%);
+    color: #92400e;
+    border-left: 4px solid #f59e0b;
+}
+
+.session-report-wrap .alert-info {
+    background: linear-gradient(135deg, rgba(59,130,246,0.15) 0%, rgba(37,99,235,0.15) 100%);
+    color: #1e40af;
+    border-left: 4px solid #3b82f6;
+}
+
+/* Action Buttons */
+.session-report-wrap .action-buttons {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px solid rgba(59,130,246,0.1);
+}
+
+.session-report-wrap #saveSessionBtn {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    transition: all 0.3s ease;
+    font-weight: 700;
+    border-radius: 50px !important;
+    padding: 0.85rem 2.5rem !important;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 20px rgba(59,130,246,0.3);
+}
+
+.session-report-wrap #saveSessionBtn:hover {
+    background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(59,130,246,0.4);
+}
+
+.session-report-wrap #saveSessionBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+.session-report-wrap .back-btn {
+    background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%) !important;
+    border: none !important;
+    color: #fff !important;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    border-radius: 50px !important;
+    padding: 0.85rem 2.5rem !important;
+    box-shadow: 0 6px 20px rgba(107,114,128,0.2);
+}
+
+.session-report-wrap .back-btn:hover {
+    background: linear-gradient(135deg, #4b5563 0%, #374151 100%) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(107,114,128,0.35);
+    color: #fff !important;
+}
+
+/* Status Badges */
+.badge-success {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+    color: #fff !important;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(16,185,129,0.25);
+}
+
+.badge-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #fff !important;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(239,68,68,0.25);
+}
+
+.badge-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+    color: #fff !important;
+    padding: 0.5rem 1rem;
+    border-radius: 50px;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(245,158,11,0.25);
+}
+
+/* ========================================
+   RESPONSIVE DESIGN
+   ======================================== */
+
+@media (max-width: 768px) {
+    .session-report-wrap {
+        padding: 2rem 1.5rem;
+        border-radius: 20px;
+    }
+
+    .session-report-wrap h2 {
+        margin-bottom: 2rem;
+    }
+
+    .session-report-wrap .stat-card .card-body {
+        padding: 1.5rem 1rem;
+    }
+
+    .session-report-wrap .category-section {
+        padding: 1.5rem;
+    }
+
+    .session-report-wrap .exercise-item {
+        padding: 1.25rem !important;
+    }
+
+    .session-report-wrap .action-buttons {
+        flex-direction: column;
+    }
+
+    .session-report-wrap #saveSessionBtn,
+    .session-report-wrap .back-btn {
+        width: 100% !important;
+        margin: 0 !important;
+    }
+}
+
+@media (max-width: 576px) {
+    .session-report-wrap {
+        padding: 1.5rem 1rem;
+        border-radius: 16px;
+    }
+
+    .session-report-wrap h2 {
+        font-size: 1.75rem;
+    }
+
+    .session-report-wrap .stat-card h2 {
+        font-size: 2rem;
+    }
+
+    .session-report-wrap .category-section {
+        padding: 1.25rem;
+    }
+
+    .session-report-wrap .exercise-item {
+        padding: 1rem !important;
+    }
+
+    .session-report-wrap .meditation-info {
+        padding: 1.25rem !important;
+    }
+
+    .session-report-wrap #saveSessionBtn,
+    .session-report-wrap .back-btn {
+        padding: 0.75rem 2rem !important;
+        font-size: 0.95rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .session-report-wrap {
+        padding: 2.5rem 2rem;
+    }
+
+    .session-report-wrap .stat-card .card-body {
+        padding: 1.75rem 1.25rem;
+    }
+}

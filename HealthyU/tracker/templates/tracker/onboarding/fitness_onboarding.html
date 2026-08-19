@@ -1,0 +1,335 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Profile Setup - HealthyU</title>
+    <link rel="stylesheet" href="{% static 'tracker/css/base.css' %}">
+    <link rel="stylesheet" href="{% static 'tracker/css/pages/onboarding/fitness_onboarding.css' %}">
+</head>
+<body>
+    <div class="onboarding-container">
+        <div class="onboarding-header">
+            <h1>Create Your Personalized Fitness Plan</h1>
+            <p>Tell us about yourself so we can design the perfect workout routine for you</p>
+        </div>
+
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" id="onboardingForm" class="onboarding-form">
+            {% csrf_token %}
+            
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-step active" data-step="1">
+                    <div class="step-number">1</div>
+                    <div class="step-label">Physical Info</div>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <div class="step-number">2</div>
+                    <div class="step-label">Experience</div>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <div class="step-number">3</div>
+                    <div class="step-label">Goals</div>
+                </div>
+                <div class="progress-step" data-step="4">
+                    <div class="step-number">4</div>
+                    <div class="step-label">Schedule</div>
+                </div>
+            </div>
+
+            <!-- Step 1: Physical Metrics -->
+            <div class="form-step active" data-step="1">
+                <h2>Physical Metrics</h2>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="height">Height (cm) *</label>
+                        <input type="number" id="height" name="height" min="100" max="250" step="0.1" required 
+                               placeholder="e.g., 170" value="{{ form_data.height }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="weight">Weight (kg) *</label>
+                        <input type="number" id="weight" name="weight" min="30" max="300" step="0.1" required
+                               placeholder="e.g., 70" value="{{ form_data.weight }}">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" name="age" min="10" max="120" required
+                               placeholder="e.g., 25" value="{{ form_data.age }}">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" name="gender" required>
+                            <option value="">Select Gender</option>
+                            <option value="male" {% if form_data.gender == 'male' %}selected{% endif %}>Male</option>
+                            <option value="female" {% if form_data.gender == 'female' %}selected{% endif %}>Female</option>
+                            <option value="other" {% if form_data.gender == 'other' %}selected{% endif %}>Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="bmi-preview" id="bmiPreview">
+                    <div class="bmi-label">Your BMI:</div>
+                    <div class="bmi-value" id="bmiValue">--</div>
+                    <div class="bmi-category" id="bmiCategory">Enter your details</div>
+                </div>
+
+                <button type="button" class="btn-next" onclick="nextStep()">Next →</button>
+            </div>
+
+            <!-- Step 2: Experience & Injuries -->
+            <div class="form-step" data-step="2">
+                <h2>Fitness Experience</h2>
+                
+                <div class="form-group">
+                    <label>Experience Level *</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="experience" value="beginner" required
+                                   {% if form_data.experience == 'beginner' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M12 6v6l4 2"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Beginner</div>
+                                <div class="radio-desc">No gym experience</div>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="experience" value="intermediate"
+                                   {% if form_data.experience == 'intermediate' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Intermediate</div>
+                                <div class="radio-desc">1 year experience</div>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="experience" value="advanced"
+                                   {% if form_data.experience == 'advanced' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 9l6 6 6-6"/>
+                                        <path d="M6 15l6 6 6-6"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Advanced</div>
+                                <div class="radio-desc">2+ years experience</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Any Injuries? (Select all that apply)</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="injuries" value="shoulder">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2v20"/>
+                                        <path d="M17 7l-5-5-5 5"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-title">Shoulder</div>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="injuries" value="leg">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2v20"/>
+                                        <path d="M8 12h8"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-title">Leg</div>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="injuries" value="back">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-title">Back</div>
+                            </div>
+                        </label>
+                        
+                        <label class="checkbox-card">
+                            <input type="checkbox" name="injuries" value="knee">
+                            <div class="checkbox-content">
+                                <div class="checkbox-icon">
+                                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="3"/>
+                                        <path d="M12 1v6m0 6v6"/>
+                                    </svg>
+                                </div>
+                                <div class="checkbox-title">Knee</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="prevStep()">← Back</button>
+                    <button type="button" class="btn-next" onclick="nextStep()">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 3: Goals -->
+            <div class="form-step" data-step="3">
+                <h2>Fitness Goals</h2>
+                
+                <div class="form-group">
+                    <label>What's your primary goal? *</label>
+                    <div class="radio-group">
+                        <label class="radio-card">
+                            <input type="radio" name="fitness_goal" value="fat_loss" required
+                                   {% if form_data.fitness_goal == 'fat_loss' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Fat Loss</div>
+                                <div class="radio-desc">Burn calories & lose weight</div>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="fitness_goal" value="muscle_gain"
+                                   {% if form_data.fitness_goal == 'muscle_gain' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 2v6h6M18 16v6h-6"/>
+                                        <path d="M21 3l-9 9-6-6-3 3"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Muscle Gain</div>
+                                <div class="radio-desc">Build strength & muscle</div>
+                            </div>
+                        </label>
+                        
+                        <label class="radio-card">
+                            <input type="radio" name="fitness_goal" value="maintenance"
+                                   {% if form_data.fitness_goal == 'maintenance' %}checked{% endif %}>
+                            <div class="radio-content">
+                                <div class="radio-icon">
+                                    <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <path d="M8 12h8"/>
+                                    </svg>
+                                </div>
+                                <div class="radio-title">Maintenance</div>
+                                <div class="radio-desc">Stay fit & healthy</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="prevStep()">← Back</button>
+                    <button type="button" class="btn-next" onclick="nextStep()">Next →</button>
+                </div>
+            </div>
+
+            <!-- Step 4: Weekly Schedule -->
+            <div class="form-step" data-step="4">
+                <h2>Weekly Schedule</h2>
+                
+                <div class="form-group">
+                    <label>Select your workout days *</label>
+                    <p class="helper-text">Choose the days you want to exercise each week</p>
+                    <div class="day-selector">
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="0">
+                            <div class="day-content">
+                                <div class="day-name">Mon</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="1">
+                            <div class="day-content">
+                                <div class="day-name">Tue</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="2">
+                            <div class="day-content">
+                                <div class="day-name">Wed</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="3">
+                            <div class="day-content">
+                                <div class="day-name">Thu</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="4">
+                            <div class="day-content">
+                                <div class="day-name">Fri</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="5">
+                            <div class="day-content">
+                                <div class="day-name">Sat</div>
+                            </div>
+                        </label>
+                        
+                        <label class="day-card">
+                            <input type="checkbox" name="weekly_schedule" value="6">
+                            <div class="day-content">
+                                <div class="day-name">Sun</div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="button" class="btn-prev" onclick="prevStep()">Back</button>
+                    <button type="submit" class="btn-submit">Create My Plan</button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <script src="{% static 'tracker/js/pages/onboarding/fitness_onboarding.js' %}"></script>
+</body>
+</html>

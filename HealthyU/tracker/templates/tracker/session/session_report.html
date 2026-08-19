@@ -1,0 +1,222 @@
+{% extends "tracker/base.html" %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'tracker/css/pages/session/session_report.css' %}">
+{% endblock %}
+
+
+{% block content %}
+<div class="container my-5 py-4 session-report-wrap">
+
+    {% if selected_date and record %}
+    <!-- ===== SINGLE DAY DETAIL VIEW ===== -->
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="fw-bold">Session Report — {{ selected_date|date:"d M Y" }}</h2>
+        <a href="{% url 'session_report' %}" class="btn btn-secondary">← All Reports</a>
+    </div>
+
+    <!-- Stats Cards -->
+    <div class="row g-3 mb-5">
+        <div class="col-md-4">
+            <div class="card stat-card h-100">
+                <div class="card-body py-4">
+                    <h5>Progress</h5>
+                    <h2 class="fw-bold">{{ record.report.progress|default:"0" }}%</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100">
+                <div class="card-body py-4">
+                    <h5>Time Taken</h5>
+                    <h2 class="fw-bold">{{ record.report.time_minutes|default:"0" }} min</h2>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card stat-card h-100">
+                <div class="card-body py-4">
+                    <h5>Points Earned</h5>
+                    <h2 class="fw-bold">{{ record.points_earned }}</h2>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Physical Exercises -->
+    <section class="category-section mb-5">
+        <h3 class="mb-4 fw-semibold" style="color: #000; padding-bottom: 0.75rem; border-bottom: 2px solid #2563eb;">Physical Exercises</h3>
+        {% if record.report.physical %}
+            <div class="list-group">
+                {% for item in record.report.physical %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold">{{ item.name }}</div>
+                        <small class="text-muted">
+                            {% if item.unit == "min" %}{{ item.value }} min{% else %}{{ item.value }}x{% endif %}
+                        </small>
+                    </div>
+                    <span class="badge
+                        {% if item.status == 'completed' %}bg-success
+                        {% elif item.status == 'partial' %}bg-info
+                        {% elif item.status == 'skipped' %}bg-warning text-dark
+                        {% else %}bg-secondary{% endif %}">
+                        {{ item.status|capfirst }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-muted">No physical exercises recorded.</div>
+        {% endif %}
+    </section>
+
+    <!-- Yoga -->
+    <section class="category-section mb-5">
+        <h3 class="mb-4 fw-semibold" style="color: #000; padding-bottom: 0.75rem; border-bottom: 2px solid #2563eb;">Yoga</h3>
+        {% if record.report.yoga %}
+            <div class="list-group">
+                {% for item in record.report.yoga %}
+                <div class="list-group-item d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-semibold">{{ item.name }}</div>
+                        <small class="text-muted">
+                            {% if item.unit == "min" %}{{ item.value }} min{% else %}{{ item.value }}x{% endif %}
+                        </small>
+                    </div>
+                    <span class="badge
+                        {% if item.status == 'completed' %}bg-success
+                        {% elif item.status == 'partial' %}bg-info
+                        {% elif item.status == 'skipped' %}bg-warning text-dark
+                        {% else %}bg-secondary{% endif %}">
+                        {{ item.status|capfirst }}
+                    </span>
+                </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <div class="text-muted">No yoga recorded.</div>
+        {% endif %}
+    </section>
+
+    <!-- Meditation -->
+    <section class="category-section mb-5">
+        <h3 class="mb-4 fw-semibold" style="color: #000; padding-bottom: 0.75rem; border-bottom: 2px solid #2563eb;">Meditation</h3>
+        {% if record.report.meditation %}
+        <div class="meditation-info">
+            <p class="mb-2"><strong>Planned:</strong> {{ record.report.meditation.planned_minutes|default:"0" }} min</p>
+            <p class="mb-2"><strong>Spent:</strong> {{ record.report.meditation.spent_minutes|default:"0" }} min</p>
+            <p class="mb-0"><strong>Status:</strong>
+                <span class="badge
+                    {% if record.report.meditation.status == 'completed' %}bg-success
+                    {% elif record.report.meditation.status == 'partial' %}bg-info
+                    {% elif record.report.meditation.status == 'skipped' %}bg-warning text-dark
+                    {% else %}bg-secondary{% endif %}">
+                    {{ record.report.meditation.status|default:"Not planned"|capfirst }}
+                </span>
+            </p>
+        </div>
+        {% else %}
+            <div class="text-muted">No meditation recorded.</div>
+        {% endif %}
+    </section>
+
+    <div class="action-buttons d-flex gap-2 flex-wrap justify-content-start">
+        <a href="{% url 'session_report' %}" class="btn btn-secondary px-5 py-2">← All Reports</a>
+        <a href="{% url 'show_progress' %}" class="btn btn-primary px-5 py-2">View Progress →</a>
+    </div>
+
+
+    {% elif selected_date and not record %}
+    <!-- ===== NO RECORD FOR THAT DATE ===== -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="fw-bold">Session Report — {{ selected_date|date:"d M Y" }}</h2>
+        <a href="{% url 'session_report' %}" class="btn btn-secondary">← All Reports</a>
+    </div>
+    <div class="alert alert-warning">
+        📭 No session was saved for {{ selected_date|date:"d M Y" }}.
+    </div>
+
+
+    {% else %}
+    <!-- ===== HISTORY LIST VIEW (default) ===== -->
+
+    <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+            <h2 class="fw-bold mb-1">Session Reports</h2>
+            <p class="text-muted mb-0">Your complete session history — all data persisted from the database.</p>
+        </div>
+        <a href="{% url 'profile' %}" class="btn btn-secondary">← Back to Profile</a>
+    </div>
+
+    <!-- Quick Stats from profile -->
+    {% if profile %}
+    <div class="row g-3 mb-4">
+        <div class="col-6 col-md-3">
+            <div class="card stat-card h-100 text-center">
+                <div class="card-body py-3">
+                    <h6 class="text-muted mb-1">Total Points</h6>
+                    <h3 class="fw-bold mb-0">{{ profile.points }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card h-100 text-center">
+                <div class="card-body py-3">
+                    <h6 class="text-muted mb-1">Current Streak</h6>
+                    <h3 class="fw-bold mb-0">{{ profile.streak }} 🔥</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="card stat-card h-100 text-center">
+                <div class="card-body py-3">
+                    <h6 class="text-muted mb-1">Sessions Saved</h6>
+                    <h3 class="fw-bold mb-0">{{ all_records.count }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    {% if all_records %}
+        <div class="mt-2">
+            {% for r in all_records %}
+            <a href="{% url 'session_report_by_day' r.date|date:'Y-m-d' %}" class="session-card d-block text-decoration-none mb-3">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="session-date fw-semibold">{{ r.date|date:"d M Y" }}</div>
+                        <div class="session-meta text-muted small mt-1">
+                            <span>🏆 {{ r.points_earned }} points</span>
+                            {% if r.report.progress %}
+                            <span class="ms-3">📊 {{ r.report.progress }}% progress</span>
+                            {% endif %}
+                            {% if r.report.time_minutes %}
+                            <span class="ms-3">⏱️ {{ r.report.time_minutes }} min</span>
+                            {% endif %}
+                        </div>
+                    </div>
+                    <span class="session-badge">View Details →</span>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="no-sessions-msg text-center py-5">
+            <div class="mb-3" style="font-size: 3rem;">📭</div>
+            <h5>No sessions saved yet</h5>
+            <p class="text-muted">Complete your first workout session and save it to see your progress here!</p>
+            <a href="{% url 'today_session' %}" class="btn btn-primary mt-2">Start Today's Session →</a>
+        </div>
+    {% endif %}
+
+    {% endif %}
+
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    {# session_report.js is intentionally minimal now -- all data is server-rendered #}
+    <script src="{% static 'tracker/js/pages/session/session_report.js' %}"></script>
+{% endblock %}

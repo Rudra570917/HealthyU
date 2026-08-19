@@ -1,0 +1,244 @@
+{% extends 'tracker/base.html' %}
+{% load static %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'tracker/css/pages/profile/profile.css' %}">
+{% endblock %}
+
+{% block content %}
+    <div class="profile-container container my-5 py-4">
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+        <!-- Profile Icon with First Name Initial -->
+        <div class="profile-icon-wrapper">
+            <div class="profile-icon">
+                <span class="profile-initial">{{ user.first_name|first|upper }}</span>
+            </div>
+        </div>
+        
+        <h2>Welcome, {{ user.first_name }}</h2>
+
+        <div class="profile-info">
+        <div class="info-item">
+            <p>Name</p>
+            <strong>{{ user.first_name }} {{ user.last_name }}</strong>
+        </div>
+        <div class="info-item">
+            <p>Email</p>
+            <strong style="font-size: 1rem; word-break: break-all;">{{ user.email }}</strong>
+        </div>
+        </div>
+
+        <div class="stats-container">
+        <div class="stat-badge">
+            <div class="stat-label">Streak</div>
+            <div class="stat-value">{{ user.userprofile.streak }}</div>
+        </div>
+        <div class="stat-badge">
+            <div class="stat-label">Points</div>
+            <div class="stat-value">{{ user.userprofile.points }}</div>
+        </div>
+        </div>
+    </div>
+
+    <!-- ACTION OPTIONS -->
+    <div class="action-grid">
+
+        <!-- PLAN CARD -->
+        <div class="action-card">
+        <h5>Exercise Plan</h5>
+        <p>Once your plan is created, it cannot be edited. You can only view or delete it.</p>
+
+        {% if plan %}
+            {% if plan.plan_type == "manual" %}
+                <div class="d-flex justify-content-center">
+                    <a href="{% url 'view_plan' %}" class="btn btn-primary px-4 py-2">View Plan</a>
+                </div>
+            {% else %}
+                <div class="status-badge completed">Plan Active</div>
+                <p class="text-muted small">Your {{ plan.get_plan_type_display }} is shown below</p>
+                <div class="d-flex justify-content-center mt-3">
+                    <a href="{% url 'weekly_schedule' %}" class="btn btn-primary px-4 py-2">
+                        <i class="bi bi-calendar-week"></i> View Weekly Schedule
+                    </a>
+                </div>
+            {% endif %}
+        {% else %}
+        <div class="d-flex justify-content-center">
+            <a href="{% url 'create_plan' %}" class="btn btn-success px-4 py-2">Create Plan</a>
+        </div>
+        {% endif %}
+        </div>
+
+        <!-- TODAY SESSION CARD -->
+        <div class="action-card">
+        <h5>Today's Session</h5>
+        <p>Only one session can be saved per day.</p>
+
+        {% if not plan %}
+            <div class="status-badge pending">No Plan</div>
+            <a href="{% url 'create_plan' %}" class="btn btn-primary">
+            Create Plan
+            </a>
+
+        {% elif plan.plan_type == "customized" %}
+            <div class="status-badge pending">View Only</div>
+            <p class="text-muted small">Progress tracking not available for {{ plan.get_plan_type_display }}</p>
+
+        {% elif session_done_today %}
+            <div class="status-badge completed">Session Saved Today</div>
+            <a href="{% url 'session_report' %}" class="btn btn-primary">
+            View Session Report
+            </a>
+
+        {% else %}
+            <div class="status-badge pending">Not Started</div>
+            <a href="{% url 'today_session' %}" class="btn btn-success">
+            Start Today's Session
+            </a>
+        {% endif %}
+        </div>
+
+
+        <!-- PROGRESS CARD -->
+        <div class="action-card">
+            <h5>Progress</h5>
+            <p>View your daily, weekly, and monthly progress</p>
+            {% if plan and plan.plan_type == "manual" %}
+            <a href="{% url 'show_progress' %}" class="btn btn-primary">Show Progress</a>
+            {% else %}
+            <p class="text-muted small">Progress tracking only for manual plans</p>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- PLAN DETAILS SECTION -->
+    {% if plan and plan.plan_type != "manual" %}
+    <div class="plan-details-section">
+        <h3 class="section-title">Your {{ plan.get_plan_type_display }}</h3>
+        
+        <!-- Exercise Suggestions -->
+        <div class="exercises-grid">
+            {% if physical_exercises %}
+            <div class="exercise-category">
+                <h4>Physical Exercises</h4>
+                <ul class="exercise-list">
+                    {% for item in physical_exercises %}
+                    <li>
+                        <span class="exercise-name">{{ item.name }}</span>
+                        <span class="exercise-value">{{ item.value }} {{ item.unit }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            {% if yoga_exercises %}
+            <div class="exercise-category">
+                <h4>Yoga Poses</h4>
+                <ul class="exercise-list">
+                    {% for item in yoga_exercises %}
+                    <li>
+                        <span class="exercise-name">{{ item.name }}</span>
+                        <span class="exercise-value">{{ item.value }} {{ item.unit }}</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+            
+            {% if meditation_exercises %}
+            <div class="exercise-category">
+                <h4>Meditation</h4>
+                <ul class="exercise-list">
+                    {% for item in meditation_exercises %}
+                    <li>
+                        <span class="exercise-name">{{ item.name }}</span>
+                        <span class="exercise-value">{{ item.value }} min</span>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+            {% endif %}
+        </div>
+        
+        <!-- Weekly Schedule -->
+        {% if fitness_profile and workout_days %}
+        <div class="schedule-section">
+            <h4>Weekly Schedule</h4>
+            <div class="schedule-grid">
+                <div class="schedule-card workout-days">
+                    <div class="schedule-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                    <h5>Workout Days</h5>
+                    <div class="days-list">
+                        {% for day in workout_days %}
+                        <span class="day-badge workout">{{ day }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                
+                <div class="schedule-card rest-days">
+                    <div class="schedule-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M2 12h20M12 2v20"/>
+                        </svg>
+                    </div>
+                    <h5>Rest Days</h5>
+                    <div class="days-list">
+                        {% for day in rest_days %}
+                        <span class="day-badge rest">{{ day }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        <!-- Fitness Profile Info -->
+        {% if fitness_profile %}
+        <div class="fitness-info">
+            <h4>Your Fitness Profile</h4>
+            <div class="info-grid">
+                <div class="info-box">
+                    <span class="info-label">Experience</span>
+                    <span class="info-value">{{ fitness_profile.get_experience_display }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">Goal</span>
+                    <span class="info-value">{{ fitness_profile.get_fitness_goal_display }}</span>
+                </div>
+                <div class="info-box">
+                    <span class="info-label">BMI</span>
+                    <span class="info-value">{{ fitness_profile.bmi }} ({{ fitness_profile.get_bmi_category }})</span>
+                </div>
+                {% if fitness_profile.injuries %}
+                <div class="info-box">
+                    <span class="info-label">Injuries</span>
+                    <span class="info-value">{{ fitness_profile.injuries }}</span>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- LOGOUT -->
+    <div class="footer-action">
+        <a href="{% url 'logout' %}" class="btn logout-btn">
+            Logout
+        </a>
+    </div>
+
+    </div>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'tracker/js/pages/profile/profile.js' %}"></script>
+{% endblock %}
