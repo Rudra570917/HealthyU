@@ -9,3 +9,7 @@ __pycache__/
 .idea/
 env/
 HealthyU/db.sqlite3
+
+# Scripts
+chunk_commits.py
+HealthyU/seed_challenges.py
